@@ -177,6 +177,22 @@ double[] GetResultXdouble(Matrix matrix)
     return xValues;
 }
 
+double[] GetResultXdoubleForFindFractial(Matrix matrix)
+{
+    double[] xValues = new double[matrix.Rows];
+
+    for (int i = 0; i < matrix.Rows - 1; i++)
+    {
+        string header = matrix.RowHeaders[i];
+        if (header.StartsWith("x"))
+        {
+            xValues[i] = matrix[i, matrix.Columns - 1];
+        }
+    }
+
+    return xValues;
+}
+
 string GetResultX(Matrix matrix)
 {
     double[] xValues = GetResultXdouble(matrix);
@@ -570,7 +586,7 @@ void FindIntSolution()
         Console.WriteLine(GetResultX(matrix));
         ShowMaxZ(matrix);
 
-        double[] xValues = GetResultXdouble(matrix);
+        double[] xValues = GetResultXdoubleForFindFractial(matrix);
 
         if (xValues.All(v => Math.Abs(v - Math.Round(v)) < 1e-9))
         {
